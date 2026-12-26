@@ -16,24 +16,26 @@
         var hlpr = this;
         var $main;
 
-        function addCloseHandler(cntnr) {
-            var $btn;
-            var $cntnr = $(cntnr);
-            var closeBtn = document.createElement('div');
-            closeBtn.className = "boxer-closeBtn";
-            $($main).find('> div').prepend(closeBtn);
-            $btn = $(".boxer-closeBtn");
-            // $btn.css('top', (parseInt($cntnr.css('top')) - 20) + "px");
-            // $btn.css('left', (parseInt($cntnr.css('left')) + parseInt($cntnr.css('width')) + 12) + "px");
-            $main.on('click', function () {
-                $cntnr.remove();
+        // A modal <dialog> moves focus in, closes on Escape and blocks the page behind it.
+        function openOverlay(thumb) {
+            var $overlay = $('<dialog></dialog>').addClass(config.overlayName)
+                .attr('aria-label', thumb.title || $(thumb).text() || 'Preview')
+                .append('<button type="button" class="boxer-closeBtn" aria-label="Close"></button>');
+
+            $overlay.on('click', function () {
+                this.close();
+            }).on('close', function () {
                 $(this).remove();
-                $(this).off();
+                thumb.focus();
             });
+
+            $('body').append($overlay);
+            $overlay[0].showModal();
+            return $overlay;
         }
 
         function triggerBoxer(e) {
-            var overlay, configType, insideContainer, w, h;
+            var outSideContainer, configType, insideContainer, w, h;
             var thumb = e.target;
             e.preventDefault();
             var x = e.clientX,
@@ -48,8 +50,7 @@
             configType = $(thumb).attr('data-type') || "";
 
 
-            $('body').append($('<div></div>').addClass(config.overlayName));
-            $main = $("." + config.overlayName);
+            $main = openOverlay(thumb);
 
             outSideContainer = document.createElement('div');
             outSideContainer.id = "imgContainer";
@@ -83,8 +84,6 @@
                 $(outSideContainer)[0].firstChild.width = w;
                 $(outSideContainer)[0].firstChild.top = y;
                 $(outSideContainer)[0].firstChild.left = x;
-
-                addCloseHandler(outSideContainer);
             });
 
             $main.append(outSideContainer);
@@ -103,6 +102,7 @@
 
                 insideNode = document.createElement("img");
                 insideNode.src = thumb.href;
+                insideNode.alt = $(thumb).find('img').attr('alt') || $(thumb).text() || thumb.title;
                 fragment.appendChild(insideNode);
 
                 if (thumb.title) {
@@ -113,10 +113,14 @@
                 }
 
                 insideNode.addEventListener("load", callback);
+                insideNode.addEventListener("error", callback); // shows the alt text
 
             } else if (configType === "ajax") {
                 insideNode = document.createElement("div");
                 $(insideNode).load(thumb.href, function (response, status, xhr) {
+                    if (status === "error") {
+                        $(insideNode).text("This page could not be loaded.");
+                    }
                     fragment.appendChild(insideNode);
                     callback(response);
                 });
