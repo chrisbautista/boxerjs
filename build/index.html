@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Document</title>
+    <title>BoxerJs demo: quick image and page previews</title>
     <link rel="stylesheet" href="js/boxer/boxer.min.css">
     <link rel="stylesheet" href="js/boxer/boxer-slide-down.css">
     <style type="text/css">
@@ -22,18 +22,15 @@
         }
 
         h1 {
-            color: #0DF;
+            color: #007A8F;
             font-size: 3em;
             text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.3);
             max-width: 700px;
         }
 
         h2 {
-            color: #0DF;
-            font-size: 2.2em;
-            text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.3);
-            line-height: 16px;
-            max-width: 700px;
+            font-size: 1em;
+            margin: 1.33em 0;
         }
 
         ul {
@@ -106,6 +103,7 @@
     </style>
 </head>
 <body>
+<main>
 <h1>BoxerJs : Demo</h1>
 
 <div class="jumbotron">
@@ -121,7 +119,7 @@
             <code>
                 &lt;div class="boxer" &gt;
                 <br>&nbsp;&nbsp;&nbsp;&lt;a href="picture.png" title="this is a picture" &gt;
-                &lt;img src="picture_thumb.jpg" /&gt;
+                &lt;img src="picture_thumb.jpg" alt="what the picture shows" /&gt;
                 &lt;/a&gt;<br>
                 &lt;/div &gt;
 
@@ -139,24 +137,24 @@
 </div>
 
 <div class="boxer">
-    <h4>Thumbnails</h4>
-    <a href="assets/dog1.jpg" title="Dog 1"><img src="assets/dog1-thumb.jpg" alt="dog 1"></a>
-    <a href="assets/dog2.jpg" title="Dog 2"><img src="assets/dog2-thumb.jpg" alt="dog 2"></a>
-    <a href="assets/dog3.jpg" title="Dog 3"><img src="assets/dog3-thumb.jpg" alt="dog 3"></a>
+    <h2>Thumbnails</h2>
+    <a href="assets/dog1.jpg" title="Dog 1"><img src="assets/dog1-thumb.jpg" alt="Beagle puppy sitting in the grass"></a>
+    <a href="assets/dog2.jpg" title="Dog 2"><img src="assets/dog2-thumb.jpg" alt="Black, tan and white dog standing on a lawn"></a>
+    <a href="assets/dog3.jpg" title="Dog 3"><img src="assets/dog3-thumb.jpg" alt="Close-up of a black and tan dog lying in straw"></a>
 </div>
 <div class="boxer">
-    <h4>Thumbnails in a UL</h4>
+    <h2>Thumbnails in a UL</h2>
     <ul>
-        <li><a href="assets/dog1.jpg" title="Dog 1 1"><img src="assets/dog1-thumb.jpg" alt="dog 1"></a></li>
-        <li><a href="assets/dog2.jpg" title="Dog 1 2"><img src="assets/dog2-thumb.jpg" alt="dog 2"></a></li>
-        <li><a href="assets/dog3.jpg" title="Dog 1 3"><img src="assets/dog3-thumb.jpg" alt="dog 3"></a></li>
+        <li><a href="assets/dog1.jpg" title="Dog 1 1"><img src="assets/dog1-thumb.jpg" alt="Beagle puppy sitting in the grass"></a></li>
+        <li><a href="assets/dog2.jpg" title="Dog 1 2"><img src="assets/dog2-thumb.jpg" alt="Black, tan and white dog standing on a lawn"></a></li>
+        <li><a href="assets/dog3.jpg" title="Dog 1 3"><img src="assets/dog3-thumb.jpg" alt="Close-up of a black and tan dog lying in straw"></a></li>
     </ul>
 
 
 </div>
 
 <div class="boxer">
-    <h4>Anchors in a paragraph</h4>
+    <h2>Anchors in a paragraph</h2>
     I love my <a href="assets/dog1.jpg" title="Dog 1 1">dog</a>. Lorem ipsum dolor sit amet, consectetur adipisicing
     elit, sed do eiusmod
     tempor incididunt ut labore et dolore magna <a href="assets/dog1.jpg" title="Dog 1 1"> another dog</a>. Ut enim ad
@@ -170,14 +168,14 @@
 </div>
 
 <div class="boxer">
-    <h4>Ajax</h4>
+    <h2>Ajax</h2>
     <ul>
         <li><a href="page.html" data-type="ajax">City vs Population(local page.html)</a></li>
-        <li><a href="http://www.google.com" data-type="ajax">Google dot com(remote Page)</a></li>
     </ul>
 </div>
+</main>
 
-<script src="http://code.jquery.com/jquery-1.11.2.min.js"></script>
+<script src="https://code.jquery.com/jquery-1.11.2.min.js"></script>
 <script src="js/boxer/boxer.min.js"></script>
 <script>
 
