@@ -99,7 +99,7 @@ Using an overlay makes the solution a modal control. Modal meaning it prevents t
     
     JavaScript before closing body tag(&lt;/body&gt;) tag,
     ```html
-    <script src="http://code.jquery.com/jquery-1.11.2.min.js"></script>
+    <script src="https://code.jquery.com/jquery-1.11.2.min.js"></script>
     <script src="js/boxer/boxer.min.js"></script>
     ```
     
@@ -110,7 +110,7 @@ Using an overlay makes the solution a modal control. Modal meaning it prevents t
     ```html
 
     <div class="boxer" > 
-       <a href="picture.png" title="this is a picture" > <img src="picture_thumb.jpg" /> </a>
+       <a href="picture.png" title="this is a picture" > <img src="picture_thumb.jpg" alt="what the picture shows" /> </a>
     </div >
 
     ```
