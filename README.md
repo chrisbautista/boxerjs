@@ -138,6 +138,16 @@ var options= {
 ```
 
 
+Set `fadeDuration` to the number of milliseconds for each fade. For example,
+to fade the preview in and out over 200 ms each way, use
+
+```javascript
+$(".boxer").boxer({ fadeDuration: 200 });
+```
+
+The default is `0` (instant). Previews also open and close immediately when
+the user prefers reduced motion or jQuery effects are unavailable.
+
 ## Demo
 
 http://chrisbautista.github.io/boxerjs/
