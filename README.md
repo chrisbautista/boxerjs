@@ -130,6 +130,7 @@ Default:
 var options= {
             // default class selector for overlay, inserted at runtime
             overlayName: "previewOverlay", 
+            fadeDuration: 0,
             
             // set width and height
             width: 600, 

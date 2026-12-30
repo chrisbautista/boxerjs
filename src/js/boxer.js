@@ -31,8 +31,8 @@
                     return;
                 }
 
-                // Keep the dialog modal until the fade finishes, even on Escape.
-                e.preventDefault();
+                // Delay Escape until the fade finishes, but let AJAX links navigate.
+                if (e.type === 'cancel') e.preventDefault();
                 if (closing) return;
                 closing = true;
                 $overlay.stop(true).fadeTo(config.fadeDuration, 0, function () {
