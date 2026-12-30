@@ -1,0 +1,97 @@
+/*
+ * Set these variables on .boxer-dialog to change the look. By default the preview
+ * uses the browser's own colours, so it follows the page's light or dark color-scheme.
+ */
+.boxer-dialog {
+  --boxer-background: Canvas;
+  --boxer-color: CanvasText;
+  --boxer-backdrop: rgb(0 0 0 / 0.8);
+  --boxer-padding: 1rem;
+  --boxer-radius: 0.5rem;
+  --boxer-page-width: 40rem;
+
+  box-sizing: border-box;
+  min-inline-size: min(16rem, 100vw - 1rem);
+  max-inline-size: min(100vw - 1rem, 90rem);
+  max-block-size: calc(100vh - 1rem);
+  max-block-size: calc(100dvh - 1rem);
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  border: 1px solid transparent; /* visible in forced-colours mode */
+  border-radius: var(--boxer-radius);
+  background: var(--boxer-background);
+  color: var(--boxer-color);
+}
+
+.boxer-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.boxer-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: var(--boxer-backdrop, rgb(0 0 0 / 0.8));
+}
+
+.boxer-bar {
+  display: flex;
+  flex: none;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.25rem 0.25rem 0.25rem var(--boxer-padding);
+}
+
+.boxer-title {
+  min-inline-size: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.boxer-close {
+  flex: none;
+  min-block-size: 2.75rem;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: calc(var(--boxer-radius) - 0.25rem);
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.boxer-close:hover {
+  text-decoration: underline;
+}
+
+.boxer-close:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+}
+
+.boxer-content {
+  min-block-size: 0;
+  overflow: auto;
+}
+
+.boxer-content > img:only-child {
+  display: block;
+  max-inline-size: 100%;
+  max-block-size: calc(100vh - 5rem);
+  max-block-size: calc(100dvh - 5rem);
+  margin-inline: auto;
+}
+
+.boxer-content:not(:has(> img:only-child)) {
+  box-sizing: border-box;
+  max-inline-size: var(--boxer-page-width);
+  padding: 0 var(--boxer-padding) var(--boxer-padding);
+}
+
+.boxer-error {
+  margin: 0;
+}
