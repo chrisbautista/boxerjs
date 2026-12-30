@@ -176,9 +176,17 @@ async function loadPage(link, content) {
     const page = new DOMParser().parseFromString(await response.text(), 'text/html');
     resolveAddresses(page, response.url);
     content.replaceChildren(...page.body.childNodes); // scripts parsed this way never run
+    if (content.scrollHeight > content.clientHeight) allowKeyboardScrolling(content, describe(link));
   } catch {
     showError(content, 'This page could not be loaded.');
   }
+}
+
+// Safari only scrolls an area by keyboard if the area can take focus.
+function allowKeyboardScrolling(content, label) {
+  content.tabIndex = 0;
+  content.setAttribute('role', 'group');
+  content.setAttribute('aria-label', label);
 }
 
 // Relative addresses would otherwise be read from the page that shows the preview.

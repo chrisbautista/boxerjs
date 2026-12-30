@@ -15,6 +15,7 @@ const files = {
   '/page.html': ['text/html', () => `<!doctype html><title>Page</title><body>
     <h2>Loaded page</h2><p>Some text</p><a href="/target.html">Inner link</a>
     <script>window.scriptRan = true;</script>`],
+  '/long.html': ['text/html', () => `<h2>Long page</h2>${'<p>Line</p>'.repeat(100)}`],
   '/folder/page.html': ['text/html', () => `<h2>In a folder</h2><a href="inner.html">Inner</a> <a href="#part">Part</a>
     <a href="http://[bad">Bad address</a> <img src="inner.svg" alt="Relative">`],
   '/folder/inner.html': ['text/html', () => '<h1>Inner</h1>'],
@@ -26,6 +27,7 @@ const links = `
   <a id="titled" href="/photo.svg" title="A teal photo"><img src="/photo.svg" alt="Teal square" width="80"></a>
   <a id="nested" href="/tall.svg"><picture><img src="/photo.svg" alt="Nested" width="80"></picture></a>
   <p><a id="page" href="/page.html" data-type="ajax">Open the page</a></p>
+  <a id="long" href="/long.html" data-type="ajax">Long page</a>
   <a id="folder" href="/folder/page.html" data-type="ajax">Page in a folder</a>
   <a id="missing" href="/missing.png">Missing photo</a>
   <a id="missing-page" href="/missing.html" data-type="ajax">Missing page</a>
@@ -167,6 +169,22 @@ test.describe('page previews', () => {
     await expect(dialog(page).getByRole('link', { name: 'Part' })).toHaveAttribute('href', '#part');
     await dialog(page).getByRole('link', { name: 'Inner' }).click();
     await expect(page).toHaveURL('http://boxer.test/folder/inner.html');
+  });
+
+  test('a long page can be scrolled by keyboard', async ({ page }) => {
+    await open(page);
+    await page.locator('#long').click();
+    const content = dialog(page).getByRole('group', { name: 'Long page' });
+    await content.focus();
+    await page.keyboard.press('End');
+    await expect.poll(() => content.evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
+  });
+
+  test('a short page adds no extra Tab stop', async ({ page }) => {
+    await open(page);
+    await page.locator('#page').click();
+    await expect(dialog(page).getByText('Some text')).toBeVisible();
+    await expect(dialog(page).locator('[tabindex]')).toHaveCount(0);
   });
 
   test('clicking the content does not close the preview', async ({ page }) => {
