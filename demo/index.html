@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>BoxerJS: open links as previews on the page</title>
+  <meta name="description" content="A small script that opens links to images and pages as previews on top of the page. No dependencies.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./demo.css">
+  <script type="module" src="./demo.js"></script>
+</head>
+<body>
+  <main>
+    <section class="opening">
+      <p class="name">BoxerJS</p>
+      <h1>Open links as previews, without leaving the page.</h1>
+      <p class="lead">A thumbnail is too small to show the detail. A normal link shows the full photo, but takes people away from your page. BoxerJS opens it on top instead.</p>
+      <div class="compare">
+        <div>
+          <a href="photos/stairs.jpg">
+            <img src="./photos/stairs-small.jpg" width="480" height="320" alt="A boxer on white steps">
+            Normal link
+          </a>
+          <p>You leave this page. To return, you go back.</p>
+        </div>
+        <div class="boxer">
+          <a href="photos/stairs.jpg" title="On the stairs">
+            <img src="./photos/stairs-small.jpg" width="480" height="320" alt="A boxer on white steps">
+            With BoxerJS
+          </a>
+          <p>The photo opens here. Press Escape to close it.</p>
+        </div>
+      </div>
+      <p>Under 3&nbsp;KB compressed, with no dependencies. If the script fails, your links still work. <a href="https://github.com/chrisbautista/boxerjs">View BoxerJS on GitHub</a></p>
+    </section>
+
+    <section class="example" aria-labelledby="gallery">
+      <div>
+        <h2 id="gallery">Image gallery</h2>
+        <p>Put your links in one block and pass that block to BoxerJS. Each link points to the full image. Its <code>title</code> becomes the caption. Open one photo, then use the buttons or the left and right arrow keys to see the others.</p>
+        <ul class="gallery" role="list">
+          <li>
+            <a href="photos/portrait.jpg" title="Posing"><img src="./photos/portrait-small.jpg" width="480" height="320" alt="A fawn boxer looking into the camera"></a>
+          </li>
+          <li>
+            <a href="photos/paw.jpg" title="One paw"><img src="./photos/paw-small.jpg" width="480" height="320" alt="The pads on a boxer’s raised paw"></a>
+          </li>
+          <li>
+            <a href="photos/slate.jpg" title="On the rocks"><img src="./photos/slate-small.jpg" width="480" height="320" alt="A boxer standing on broken slate"></a>
+          </li>
+        </ul>
+      </div>
+      <pre data-copy="gallery code"><code>&lt;div class="gallery"&gt;
+  &lt;a href="portrait.jpg" title="Posing"&gt;
+    &lt;img src="portrait-small.jpg" alt="…"&gt;
+  &lt;/a&gt;
+  …
+&lt;/div&gt;
+
+&lt;script type="module"&gt;
+  import { boxer } from "./boxer.js";
+  boxer(".gallery", { gallery: true });
+&lt;/script&gt;</code></pre>
+    </section>
+
+    <section class="example" aria-labelledby="sentence">
+      <div>
+        <h2 id="sentence">Links in a sentence</h2>
+        <p>Readers often want a quick look at something you mention. A normal link interrupts them. A preview lets them look, close it and read on.</p>
+        <p class="sample boxer">Many boxers have a white stripe between the eyes, called a <a href="photos/portrait.jpg" title="A blaze">blaze</a>. Their <a href="photos/paw.jpg" title="Paw pads">paw pads</a> are easier to show than to describe.</p>
+      </div>
+      <pre data-copy="sentence code"><code>&lt;p class="intro"&gt;
+  Many boxers have a white stripe between the eyes,
+  called a &lt;a href="portrait.jpg" title="A blaze"&gt;blaze&lt;/a&gt;.
+&lt;/p&gt;
+
+&lt;script type="module"&gt;
+  import { boxer } from "./boxer.js";
+  boxer(".intro");
+&lt;/script&gt;</code></pre>
+    </section>
+
+    <section class="example" aria-labelledby="page">
+      <div>
+        <h2 id="page">Page preview</h2>
+        <p>Sometimes a reader needs one fact from another page. Add <code>data-type="ajax"</code> to the link, and they can check it without leaving.</p>
+        <p class="sample boxer">BoxerJS has three settings. <a href="page.html" data-type="ajax">See the options</a>.</p>
+        <p>This works for pages on your own site. Links to other sites open as normal links. Scripts in the loaded page do not run.</p>
+      </div>
+      <pre data-copy="page preview code"><code>&lt;p class="help"&gt;
+  BoxerJS has three settings.
+  &lt;a href="page.html" data-type="ajax"&gt;See the options&lt;/a&gt;.
+&lt;/p&gt;
+
+&lt;script type="module"&gt;
+  import { boxer } from "./boxer.js";
+  boxer(".help");
+&lt;/script&gt;</code></pre>
+    </section>
+
+    <section class="example" aria-labelledby="errors">
+      <div>
+        <h2 id="errors">When loading fails</h2>
+        <p>Files get moved or deleted. BoxerJS tells the reader what happened, and the Close button always works.</p>
+        <p class="sample boxer"><a href="photos/missing.jpg">Open a photo that does not exist</a></p>
+        <p>There is nothing to set up. Screen readers can announce the message, because it is marked as an alert.</p>
+      </div>
+    </section>
+
+    <section class="example" aria-labelledby="keyboard">
+      <div>
+        <h2 id="keyboard">Keyboard and accessibility</h2>
+        <p>BoxerJS uses the browser’s own dialog. Focus moves into the preview and returns to your place when it closes. The page behind it cannot be reached until then.</p>
+        <p>Automated tests cover the keyboard, focus, small screens, dark mode and reduced motion in Chromium, Firefox and WebKit. It has not been tested with a real screen reader yet.</p>
+      </div>
+      <table>
+        <caption>Keys</caption>
+        <thead><tr><th scope="col">Key</th><th scope="col">What it does</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><kbd>Enter</kbd></th><td>Opens the preview from a link</td></tr>
+          <tr><th scope="row"><kbd>Tab</kbd></th><td>Moves between the buttons and any links in the preview</td></tr>
+          <tr><th scope="row"><kbd>←</kbd> <kbd>→</kbd></th><td>Shows the previous or next image in a gallery</td></tr>
+          <tr><th scope="row"><kbd>Escape</kbd></th><td>Closes the preview</td></tr>
+          <tr><th scope="row"><kbd>Ctrl</kbd> or <kbd>Cmd</kbd> + <kbd>Enter</kbd></th><td>Opens the link in a new tab, as usual</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="example" aria-labelledby="install">
+      <div>
+        <h2 id="install">Install</h2>
+        <p>Download the files from the <a href="https://github.com/chrisbautista/boxerjs/releases/latest">latest release</a> and copy them into your project. There is nothing else to install.</p>
+        <p>Use <code>boxer.js</code> if your site uses JavaScript modules. Use <code>boxer.global.js</code> if it does not. Both need <code>boxer.css</code>.</p>
+      </div>
+      <div class="stack">
+      <pre data-copy="module setup"><code>&lt;link rel="stylesheet" href="boxer.css"&gt;
+
+&lt;script type="module"&gt;
+  import { boxer } from "./boxer.js";
+  boxer(".gallery", { gallery: true });
+&lt;/script&gt;</code></pre>
+      <pre data-copy="script tag setup"><code>&lt;link rel="stylesheet" href="boxer.css"&gt;
+
+&lt;script src="boxer.global.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  boxer(".gallery", { gallery: true });
+&lt;/script&gt;</code></pre>
+      </div>
+    </section>
+
+    <section class="example" aria-labelledby="upgrade">
+      <div>
+        <h2 id="upgrade">Moving from version 1</h2>
+        <p>Version 2 does not need jQuery. Your HTML can stay the same, including <code>data-type="ajax"</code>. Change the files you load and the setup code.</p>
+        <p>To stay on version 1, use <a href="https://github.com/chrisbautista/boxerjs/releases/tag/1.0.2">release 1.0.2</a>.</p>
+      </div>
+      <table>
+        <caption>What to change</caption>
+        <thead><tr><th scope="col">Version 1</th><th scope="col">Version 2</th></tr></thead>
+        <tbody>
+          <tr><td><code>$(".boxer")<wbr>.boxer()</code></td><td><code>boxer(".boxer")</code></td></tr>
+          <tr><td><code>overlayName</code></td><td>Style <code>.boxer-dialog</code></td></tr>
+          <tr><td><code>width</code>, <code>height</code></td><td>Set <code>--boxer-page-width</code> in CSS. The height fits the content.</td></tr>
+          <tr><td><code>close.png</code></td><td>Not needed</td></tr>
+          <tr><td>Any click closes the preview</td><td>Only Close, Escape or a click outside</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <p>BoxerJS is by <a href="https://github.com/chrisbautista">Chris Bautista</a>, under the MIT licence. The photos are by <a href="https://commons.wikimedia.org/wiki/File:A_pure_and_female_Boxer_dog_in_Iran_10.jpg">Mostafa Meraji</a>, released under CC0.</p>
+  </footer>
+</body>
+</html>

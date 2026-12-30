@@ -1,23 +1,49 @@
 {
   "name": "boxerjs",
-  "version": "0.0.1",
-  "description": "plugin to turn anchors into previews",
-  "main": "gulpfile.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+  "version": "2.0.0-rc.1",
+  "description": "Turns links into previews that open on top of the page. No dependencies.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "Chris Bautista",
+  "homepage": "https://chrisbautista.github.io/boxerjs/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chrisbautista/boxerjs.git"
   },
   "keywords": [
-    "jquery",
+    "lightbox",
     "preview",
-    "box"
+    "dialog",
+    "accessible"
   ],
-  "author": "Chris Bautista",
-  "license": "ISC",
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/boxer.js",
+  "exports": {
+    ".": "./dist/boxer.js",
+    "./boxer.css": "./dist/boxer.css"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build --mode module && vite build --mode script && vite build",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "test": "playwright test",
+    "check": "pnpm lint && pnpm build && pnpm test"
+  },
+  "engines": {
+    "node": ">=24"
+  },
   "devDependencies": {
-    "gulp-concat": "^2.5.2",
-    "gulp-html-replace": "^1.4.4",
-    "gulp-notify": "^2.2.0",
-    "gulp-uglify": "^1.1.0",
-    "gulp-uglifycss": "^1.0.4"
-  }
+    "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.66.0",
+    "@stylistic/eslint-plugin": "6.1.2",
+    "eslint": "10.17.0",
+    "globals": "17.15.1",
+    "vite": "8.4.6"
+  },
+  "packageManager": "pnpm@12.15.0"
 }
