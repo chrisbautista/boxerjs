@@ -16,6 +16,7 @@ const demo = {
   build: {
     outDir: '../dist-demo',
     emptyOutDir: true,
+    rolldownOptions: { input: ['demo/index.html', 'demo/page.html'] },
   },
 };
 

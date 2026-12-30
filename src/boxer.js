@@ -174,9 +174,20 @@ async function loadPage(link, content) {
     const response = await fetch(link.href, { mode: 'same-origin' });
     if (!response.ok) throw new Error(`${response.status} ${link.href}`);
     const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+    resolveAddresses(page, response.url);
     content.replaceChildren(...page.body.childNodes); // scripts parsed this way never run
   } catch {
     showError(content, 'This page could not be loaded.');
+  }
+}
+
+// Relative addresses would otherwise be read from the page that shows the preview.
+function resolveAddresses(page, base) {
+  for (const name of ['href', 'src']) {
+    for (const element of page.querySelectorAll(`[${name}]:not([${name}^="#"])`)) {
+      const address = element.getAttribute(name);
+      if (URL.canParse(address, base)) element.setAttribute(name, new URL(address, base).href);
+    }
   }
 }
 

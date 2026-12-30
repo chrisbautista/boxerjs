@@ -8,6 +8,7 @@
     --page: light-dark(#f7f9f9, #0e1517);
     --surface: light-dark(#e9efef, #182326);
     --ink: light-dark(#10201f, #e6eeee);
+    --line: light-dark(#c6d2d1, #33454a);
     --muted: light-dark(#475756, #a7b7b7);
     --accent: light-dark(#007a8f, #62c8da);
     --gutter: clamp(1rem, 4vw, 4rem);
@@ -72,7 +73,7 @@
   }
 
   .opening,
-  .example > div {
+  .example > div:first-child {
     display: grid;
     gap: 1.5rem;
     align-content: start;
@@ -80,12 +81,19 @@
     min-inline-size: 0;
   }
 
-  .opening { padding-block-start: clamp(2.5rem, 7vw, 6rem); }
+  .opening { padding-block: clamp(2.5rem, 7vw, 6rem) clamp(2rem, 5vw, 4rem); }
+
+  .stack {
+    display: grid;
+    gap: 1.5rem;
+    align-content: start;
+    min-inline-size: 0;
+  }
 
   .example {
     display: grid;
     gap: 2rem;
-    padding-block: clamp(4rem, 9vw, 7rem);
+    padding-block: clamp(2.5rem, 6vw, 4.5rem);
 
     @media (min-width: 60rem) {
       grid-template-columns: 1fr 1fr;
@@ -152,6 +160,83 @@
   }
 
   :is(.boxer, .gallery) a:has(img) { cursor: zoom-in; }
+
+  .sample {
+    font: 1.25rem/1.6 var(--serif);
+  }
+
+  table {
+    align-self: start;
+    inline-size: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+  }
+
+  caption {
+    padding-block-end: 0.5rem;
+    font-weight: 650;
+    text-align: start;
+  }
+
+  th,
+  td {
+    padding: 0.625rem clamp(0.5rem, 2vw, 1rem) 0.625rem 0;
+    border-block-end: 1px solid var(--line);
+    text-align: start;
+    vertical-align: top;
+    overflow-wrap: break-word;
+  }
+
+  :is(th, td):last-child { padding-inline-end: 0; }
+
+  tbody th { font-weight: 400; }
+
+  kbd {
+    padding: 0.1em 0.4em;
+    border: 1px solid var(--muted);
+    border-radius: 0.25rem;
+    font: 0.875em var(--mono);
+    white-space: nowrap;
+  }
+
+  .page main {
+    display: grid;
+    gap: 1rem;
+    max-inline-size: 44rem;
+    padding-block: 2rem;
+  }
+
+  .boxer-content h1 { font-size: 1.75rem; }
+
+  .boxer-content > main {
+    display: grid;
+    gap: 1rem;
+    padding: 0;
+  }
+
+  .code { min-inline-size: 0; }
+
+  .copy {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    justify-content: flex-end;
+    color: var(--muted);
+    font-size: 0.9375rem;
+
+    button {
+      min-block-size: 2.75rem;
+      padding: 0 0.75rem;
+      border: 0;
+      background: none;
+      color: var(--accent);
+      font: inherit;
+      font-weight: 650;
+      cursor: pointer;
+
+      &:hover { text-decoration: underline; }
+    }
+  }
 
   pre {
     align-self: start;

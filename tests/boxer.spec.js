@@ -15,6 +15,10 @@ const files = {
   '/page.html': ['text/html', () => `<!doctype html><title>Page</title><body>
     <h2>Loaded page</h2><p>Some text</p><a href="/target.html">Inner link</a>
     <script>window.scriptRan = true;</script>`],
+  '/folder/page.html': ['text/html', () => `<h2>In a folder</h2><a href="inner.html">Inner</a> <a href="#part">Part</a>
+    <a href="http://[bad">Bad address</a> <img src="inner.svg" alt="Relative">`],
+  '/folder/inner.html': ['text/html', () => '<h1>Inner</h1>'],
+  '/folder/inner.svg': ['image/svg+xml', () => image],
   '/target.html': ['text/html', () => '<!doctype html><title>Target</title><h1>Target</h1>'],
 };
 
@@ -22,6 +26,7 @@ const links = `
   <a id="titled" href="/photo.svg" title="A teal photo"><img src="/photo.svg" alt="Teal square" width="80"></a>
   <a id="nested" href="/tall.svg"><picture><img src="/photo.svg" alt="Nested" width="80"></picture></a>
   <p><a id="page" href="/page.html" data-type="ajax">Open the page</a></p>
+  <a id="folder" href="/folder/page.html" data-type="ajax">Page in a folder</a>
   <a id="missing" href="/missing.png">Missing photo</a>
   <a id="missing-page" href="/missing.html" data-type="ajax">Missing page</a>
   <a id="other-site" href="http://other.test/page.html" data-type="ajax">Other site</a>
@@ -152,6 +157,16 @@ test.describe('page previews', () => {
     await page.locator('#page').click();
     await expect(dialog(page).getByRole('heading', { name: 'Loaded page' })).toBeVisible();
     expect(await page.evaluate(() => window.scriptRan)).toBeUndefined();
+  });
+
+  test('relative addresses in a page from another folder still work', async ({ page }) => {
+    await open(page);
+    await page.locator('#folder').click();
+    const image = dialog(page).getByRole('img', { name: 'Relative' });
+    await expect.poll(() => image.evaluate((el) => el.naturalWidth)).toBe(400);
+    await expect(dialog(page).getByRole('link', { name: 'Part' })).toHaveAttribute('href', '#part');
+    await dialog(page).getByRole('link', { name: 'Inner' }).click();
+    await expect(page).toHaveURL('http://boxer.test/folder/inner.html');
   });
 
   test('clicking the content does not close the preview', async ({ page }) => {
