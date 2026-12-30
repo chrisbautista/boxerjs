@@ -18,12 +18,26 @@
 
         // A modal <dialog> moves focus in, closes on Escape and blocks the page behind it.
         function openOverlay(thumb) {
+            var fade = config.fadeDuration > 0 && $.fn.fadeTo &&
+                !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var closing = false;
             var $overlay = $('<dialog></dialog>').addClass(config.overlayName)
                 .attr('aria-label', thumb.title || $(thumb).text() || 'Preview')
                 .append('<button type="button" class="boxer-closeBtn" aria-label="Close"></button>');
 
-            $overlay.on('click', function () {
-                this.close();
+            $overlay.on(fade ? 'click cancel' : 'click', function (e) {
+                if (!fade) {
+                    this.close();
+                    return;
+                }
+
+                // Delay Escape until the fade finishes, but let AJAX links navigate.
+                if (e.type === 'cancel') e.preventDefault();
+                if (closing) return;
+                closing = true;
+                $overlay.stop(true).fadeTo(config.fadeDuration, 0, function () {
+                    this.close();
+                });
             }).on('close', function () {
                 $(this).remove();
                 thumb.focus();
@@ -31,6 +45,7 @@
 
             $('body').append($overlay);
             $overlay[0].showModal();
+            if (fade) $overlay.css('opacity', 0).fadeTo(config.fadeDuration, 1);
             return $overlay;
         }
 
@@ -141,6 +156,7 @@
         // This is the easiest way to have default options.
         var settings = $.extend({
             overlayName: "previewOverlay",
+            fadeDuration: 0,
             width: 600,
             height: 400
         }, options);
