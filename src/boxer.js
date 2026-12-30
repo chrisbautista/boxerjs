@@ -1,4 +1,4 @@
-/*! BoxerJS 2.0.0 | MIT License | https://github.com/chrisbautista/boxerjs */
+/*! BoxerJS 2.0.0-rc.1 | MIT License | https://github.com/chrisbautista/boxerjs */
 
 const defaults = {
   gallery: false, // adds Previous and Next buttons to move through the images in a block

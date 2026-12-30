@@ -1,6 +1,6 @@
 {
   "name": "boxerjs",
-  "version": "2.0.0",
+  "version": "2.0.0-rc.1",
   "description": "Turns links into previews that open on top of the page. No dependencies.",
   "type": "module",
   "private": true,
