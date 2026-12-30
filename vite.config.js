@@ -7,6 +7,8 @@ const library = (entry, format, fileName) => ({
     outDir: 'dist',
     emptyOutDir: format === 'es',
     lib: { entry, formats: [format], name: 'boxerGlobal', fileName: () => fileName, cssFileName: 'boxer' },
+    // Keep the version and licence header from src/boxer.js, which minifying would remove.
+    rolldownOptions: { output: { comments: { legal: true } } },
   },
 });
 

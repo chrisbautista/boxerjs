@@ -58,6 +58,13 @@ async function open(page, { tag = 'div', options = '{}', setup = '' } = {}) {
 
 const dialog = (page) => page.getByRole('dialog');
 
+test('the built scripts keep the version and licence header', () => {
+  const { version } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+  for (const file of ['boxer.js', 'boxer.global.js']) {
+    expect(dist(file)).toContain(`/*! BoxerJS ${version} | MIT License |`);
+  }
+});
+
 test.describe('opening', () => {
   test('a click on a thumbnail opens the full image', async ({ page }) => {
     await open(page);
