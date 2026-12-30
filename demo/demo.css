@@ -1,0 +1,191 @@
+@layer base, layout, boxer, parts;
+@import "../src/boxer.css" layer(boxer);
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+
+    --page: light-dark(#f7f9f9, #0e1517);
+    --surface: light-dark(#e9efef, #182326);
+    --ink: light-dark(#10201f, #e6eeee);
+    --muted: light-dark(#475756, #a7b7b7);
+    --accent: light-dark(#007a8f, #62c8da);
+    --gutter: clamp(1rem, 4vw, 4rem);
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font: 1.0625rem/1.6 system-ui, sans-serif;
+  }
+
+  h1, h2 {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  h1 { font-size: clamp(2.25rem, 1.4rem + 3.4vw, 4.25rem); }
+  h2 { font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem); }
+
+  p {
+    margin: 0;
+    max-inline-size: 34em;
+    text-wrap: pretty;
+  }
+
+  a {
+    color: var(--accent);
+    text-underline-offset: 0.2em;
+
+    &:hover { text-decoration-thickness: 2px; }
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+  }
+
+  pre { margin: 0; }
+  code { font: 0.9em/1.6 var(--mono); }
+}
+
+@layer layout {
+  .opening {
+    display: grid;
+    gap: 2rem;
+    padding-block-start: var(--gutter);
+  }
+
+  .opening-text,
+  .example-text {
+    display: grid;
+    gap: 1.25rem;
+    align-content: start;
+    min-inline-size: 0;
+  }
+
+  .opening-text,
+  .example,
+  footer { padding-inline: var(--gutter); }
+
+  .example {
+    display: grid;
+    gap: 2rem;
+    padding-block: clamp(4rem, 10vw, 8rem);
+  }
+
+  footer {
+    padding-block: 2rem;
+    border-block-start: 1px solid var(--surface);
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+
+  @media (min-width: 60rem) {
+    .opening {
+      grid-template-columns: 5fr 7fr;
+      gap: 0;
+      padding-block-start: 0;
+    }
+
+    .opening-text {
+      align-content: end;
+      padding-block: var(--gutter) 3.5rem;
+    }
+
+    /* The same columns as the opening, so the photos line up down the page. */
+    .example {
+      grid-template: auto 1fr / 5fr 7fr;
+      column-gap: 0;
+      padding-inline: 0;
+
+      > .gallery { grid-area: 1 / 2 / span 2; }
+      > :not(.gallery) { margin-inline: var(--gutter); }
+    }
+  }
+}
+
+@layer parts {
+  .name {
+    font-weight: 650;
+    color: var(--accent);
+  }
+
+  .opening figure {
+    margin: 0;
+
+    img { aspect-ratio: 3 / 2; object-fit: cover; }
+
+    @media (min-width: 60rem) {
+      img { block-size: min(78vh, 46rem); aspect-ratio: auto; object-position: 45% 30%; }
+    }
+
+    figcaption {
+      padding: 0.75rem var(--gutter);
+      color: var(--muted);
+      font-size: 0.9375rem;
+
+      @media (min-width: 60rem) { padding-inline: 1rem; }
+    }
+  }
+
+  /* Photos can touch the screen edge or match the accent, so their ring sits inside, in two colours. */
+  .boxer a:has(img) {
+    display: block;
+    position: relative;
+    cursor: zoom-in;
+
+    &:focus-visible {
+      outline: none;
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border: 4px solid var(--accent);
+        outline: 3px solid var(--page);
+        outline-offset: -7px;
+      }
+    }
+  }
+
+  .gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li:first-child { grid-column: 1 / -1; }
+  }
+
+  pre {
+    align-self: start;
+    padding: 1rem 1.25rem;
+    background: var(--surface);
+    border-radius: 0.5rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+
+    code { font-size: 0.875rem; }
+  }
+
+  .boxer-dialog {
+    --boxer-background: var(--page);
+    --boxer-color: var(--ink);
+  }
+}
