@@ -13,45 +13,47 @@
 <body>
   <main>
     <section class="opening">
-      <div class="opening-text">
-        <p class="name">BoxerJS</p>
-        <h1>Open links as previews, without leaving the page.</h1>
-        <p>About 2&nbsp;KB compressed, with no dependencies. If the script fails, your links still work.</p>
-        <p><a href="https://github.com/chrisbautista/boxerjs">View BoxerJS on GitHub</a></p>
+      <p class="name">BoxerJS</p>
+      <h1>Open links as previews, without leaving the page.</h1>
+      <p class="lead">A thumbnail is too small to show the detail. A normal link shows the full photo, but takes people away from your page. BoxerJS opens it on top instead.</p>
+      <div class="compare">
+        <div>
+          <a href="photos/stairs.jpg">
+            <img src="./photos/stairs-small.jpg" width="480" height="320" alt="A boxer on white steps">
+            Normal link
+          </a>
+          <p>You leave this page. To return, you go back.</p>
+        </div>
+        <div class="boxer">
+          <a href="photos/stairs.jpg" title="On the stairs">
+            <img src="./photos/stairs-small.jpg" width="480" height="320" alt="A boxer on white steps">
+            With BoxerJS
+          </a>
+          <p>The photo opens here. Press Escape to close it.</p>
+        </div>
       </div>
-      <figure class="boxer">
-        <a href="photos/portrait.jpg" title="A boxer, posing">
-          <img src="./photos/portrait-small.jpg" width="1200" height="800" fetchpriority="high" alt="A fawn boxer dog with a white blaze and a gold chain collar, looking into the camera">
-        </a>
-        <figcaption>Select the photo to open it. Press Escape to close it.</figcaption>
-      </figure>
+      <p>About 2&nbsp;KB compressed, with no dependencies. If the script fails, your links still work. <a href="https://github.com/chrisbautista/boxerjs">View BoxerJS on GitHub</a></p>
     </section>
 
     <section class="example" aria-labelledby="gallery">
-      <div class="example-text">
+      <div>
         <h2 id="gallery">Image gallery</h2>
         <p>Put your links in one block and pass that block to BoxerJS. Each link points to the full image. Its <code>title</code> becomes the caption.</p>
+        <ul class="gallery boxer" role="list">
+          <li>
+            <a href="photos/portrait.jpg" title="Posing"><img src="./photos/portrait-small.jpg" width="480" height="320" alt="A fawn boxer looking into the camera"></a>
+          </li>
+          <li>
+            <a href="photos/paw.jpg" title="One paw"><img src="./photos/paw-small.jpg" width="480" height="320" alt="The pads on a boxer’s raised paw"></a>
+          </li>
+          <li>
+            <a href="photos/slate.jpg" title="On the rocks"><img src="./photos/slate-small.jpg" width="480" height="320" alt="A boxer standing on broken slate"></a>
+          </li>
+        </ul>
       </div>
-      <ul class="gallery boxer" role="list">
-        <li>
-          <a href="photos/stairs.jpg" title="On the stairs">
-            <img src="./photos/stairs-small.jpg" width="800" height="533" loading="lazy" alt="A boxer walking down white steps lined with flower pots">
-          </a>
-        </li>
-        <li>
-          <a href="photos/paw.jpg" title="One paw">
-            <img src="./photos/paw-small.jpg" width="800" height="533" loading="lazy" alt="Close-up of the grey pads on a boxer’s raised paw">
-          </a>
-        </li>
-        <li>
-          <a href="photos/slate.jpg" title="On the rocks">
-            <img src="./photos/slate-small.jpg" width="800" height="533" loading="lazy" alt="A boxer standing on dark, broken slate with its tail up">
-          </a>
-        </li>
-      </ul>
       <pre><code>&lt;div class="gallery"&gt;
-  &lt;a href="stairs.jpg" title="On the stairs"&gt;
-    &lt;img src="stairs-small.jpg" alt="…"&gt;
+  &lt;a href="portrait.jpg" title="Posing"&gt;
+    &lt;img src="portrait-small.jpg" alt="…"&gt;
   &lt;/a&gt;
   …
 &lt;/div&gt;

@@ -15,6 +15,19 @@ for (const width of [320, 1280]) {
   }
 }
 
+test('thumbnails stay small, so a preview shows something new', async ({ page }) => {
+  await page.goto('/');
+  for (const thumb of await page.locator('main img').all()) {
+    expect((await thumb.boundingBox()).width).toBeLessThanOrEqual(160);
+  }
+});
+
+test('the normal link leaves the page', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Normal link' }).click();
+  await expect(page).toHaveURL(/photos\/stairs\.jpg$/);
+});
+
 test('every photo opens by keyboard and loads in full', async ({ page }) => {
   await page.goto('/');
   const photos = page.locator('.boxer a:has(img)');
@@ -36,6 +49,6 @@ test.describe('without JavaScript', () => {
   test('a photo link opens the photo itself', async ({ page }) => {
     await page.goto('/');
     await page.locator('.gallery a').first().click();
-    await expect(page).toHaveURL(/photos\/stairs\.jpg$/);
+    await expect(page).toHaveURL(/photos\/portrait\.jpg$/);
   });
 });

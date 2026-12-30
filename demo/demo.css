@@ -63,58 +63,40 @@
 }
 
 @layer layout {
-  .opening {
-    display: grid;
-    gap: 2rem;
-    padding-block-start: var(--gutter);
+  main,
+  footer {
+    box-sizing: border-box;
+    max-inline-size: 76rem;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
   }
 
-  .opening-text,
-  .example-text {
+  .opening,
+  .example > div {
     display: grid;
-    gap: 1.25rem;
+    gap: 1.5rem;
     align-content: start;
+    justify-items: start;
     min-inline-size: 0;
   }
 
-  .opening-text,
-  .example,
-  footer { padding-inline: var(--gutter); }
+  .opening { padding-block-start: clamp(2.5rem, 7vw, 6rem); }
 
   .example {
     display: grid;
     gap: 2rem;
-    padding-block: clamp(4rem, 10vw, 8rem);
+    padding-block: clamp(4rem, 9vw, 7rem);
+
+    @media (min-width: 60rem) {
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+    }
   }
 
   footer {
     padding-block: 2rem;
-    border-block-start: 1px solid var(--surface);
     color: var(--muted);
     font-size: 0.9375rem;
-  }
-
-  @media (min-width: 60rem) {
-    .opening {
-      grid-template-columns: 5fr 7fr;
-      gap: 0;
-      padding-block-start: 0;
-    }
-
-    .opening-text {
-      align-content: end;
-      padding-block: var(--gutter) 3.5rem;
-    }
-
-    /* The same columns as the opening, so the photos line up down the page. */
-    .example {
-      grid-template: auto 1fr / 5fr 7fr;
-      column-gap: 0;
-      padding-inline: 0;
-
-      > .gallery { grid-area: 1 / 2 / span 2; }
-      > :not(.gallery) { margin-inline: var(--gutter); }
-    }
   }
 }
 
@@ -124,54 +106,52 @@
     color: var(--accent);
   }
 
-  .opening figure {
-    margin: 0;
+  h1 { max-inline-size: 15em; }
 
-    img { aspect-ratio: 3 / 2; object-fit: cover; }
+  .lead { font-size: 1.1875rem; }
 
-    @media (min-width: 60rem) {
-      img { block-size: min(78vh, 46rem); aspect-ratio: auto; object-position: 45% 30%; }
+  .compare {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 13rem));
+    gap: 1.25rem clamp(1rem, 4vw, 3rem);
+    margin-block: 0.75rem;
+
+    a {
+      display: grid;
+      gap: 0.5rem;
+      font-weight: 650;
     }
 
-    figcaption {
-      padding: 0.75rem var(--gutter);
+    p {
+      margin-block-start: 0.25rem;
       color: var(--muted);
       font-size: 0.9375rem;
-
-      @media (min-width: 60rem) { padding-inline: 1rem; }
+      line-height: 1.45;
     }
   }
 
-  /* Photos can touch the screen edge or match the accent, so their ring sits inside, in two colours. */
-  .boxer a:has(img) {
-    display: block;
-    position: relative;
-    cursor: zoom-in;
-
-    &:focus-visible {
-      outline: none;
-
-      &::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        border: 4px solid var(--accent);
-        outline: 3px solid var(--page);
-        outline-offset: -7px;
-      }
-    }
+  /* Small on purpose: a preview is only useful when the thumbnail hides detail. */
+  .compare img,
+  .gallery img {
+    inline-size: 100%;
+    max-inline-size: 9rem;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 0.25rem;
   }
 
   .gallery {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.5rem;
+    grid-template-columns: repeat(3, minmax(0, 9rem));
+    gap: 0.75rem;
     margin: 0;
     padding: 0;
     list-style: none;
 
-    li:first-child { grid-column: 1 / -1; }
+    a { display: block; }
   }
+
+  .boxer a:has(img) { cursor: zoom-in; }
 
   pre {
     align-self: start;
