@@ -32,14 +32,14 @@
           <p>The photo opens here. Press Escape to close it.</p>
         </div>
       </div>
-      <p>About 2&nbsp;KB compressed, with no dependencies. If the script fails, your links still work. <a href="https://github.com/chrisbautista/boxerjs">View BoxerJS on GitHub</a></p>
+      <p>Under 3&nbsp;KB compressed, with no dependencies. If the script fails, your links still work. <a href="https://github.com/chrisbautista/boxerjs">View BoxerJS on GitHub</a></p>
     </section>
 
     <section class="example" aria-labelledby="gallery">
       <div>
         <h2 id="gallery">Image gallery</h2>
-        <p>Put your links in one block and pass that block to BoxerJS. Each link points to the full image. Its <code>title</code> becomes the caption.</p>
-        <ul class="gallery boxer" role="list">
+        <p>Put your links in one block and pass that block to BoxerJS. Each link points to the full image. Its <code>title</code> becomes the caption. Open one photo, then use the buttons or the left and right arrow keys to see the others.</p>
+        <ul class="gallery" role="list">
           <li>
             <a href="photos/portrait.jpg" title="Posing"><img src="./photos/portrait-small.jpg" width="480" height="320" alt="A fawn boxer looking into the camera"></a>
           </li>
@@ -60,7 +60,7 @@
 
 &lt;script type="module"&gt;
   import { boxer } from "./boxer.js";
-  boxer(".gallery");
+  boxer(".gallery", { gallery: true });
 &lt;/script&gt;</code></pre>
     </section>
   </main>

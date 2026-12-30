@@ -30,7 +30,7 @@ test('the normal link leaves the page', async ({ page }) => {
 
 test('every photo opens by keyboard and loads in full', async ({ page }) => {
   await page.goto('/');
-  const photos = page.locator('.boxer a:has(img)');
+  const photos = page.locator(':is(.boxer, .gallery) a:has(img)');
   expect(await photos.count()).toBe(4);
   for (const photo of await photos.all()) {
     await photo.focus();
@@ -41,6 +41,17 @@ test('every photo opens by keyboard and loads in full', async ({ page }) => {
     await expect(page.locator('dialog')).toHaveCount(0);
     await expect(photo).toBeFocused();
   }
+});
+
+test('the gallery moves through all three photos', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('.gallery a').first().click();
+  const status = page.getByRole('dialog').getByRole('status');
+  for (const text of ['Posing 1 of 3', 'One paw 2 of 3', 'On the rocks 3 of 3']) {
+    await expect(status).toHaveText(text);
+    await page.getByRole('button', { name: 'Next' }).click();
+  }
+  await expect(status).toHaveText('Posing 1 of 3');
 });
 
 test.describe('without JavaScript', () => {

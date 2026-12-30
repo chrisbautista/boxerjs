@@ -39,19 +39,34 @@
 .boxer-bar {
   display: flex;
   flex: none;
-  gap: 1rem;
+  flex-wrap: wrap;
+  column-gap: 1rem;
   align-items: center;
   justify-content: space-between;
   padding: 0.25rem 0.25rem 0.25rem var(--boxer-padding);
 }
 
 .boxer-title {
+  flex: 1 1 8rem;
   min-inline-size: 0;
   margin: 0;
   overflow-wrap: anywhere;
 }
 
-.boxer-close {
+.boxer-count {
+  margin-inline-start: 0.5em;
+  font-size: 0.875em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.boxer-buttons {
+  display: flex;
+  flex: none;
+  margin-inline-start: auto;
+}
+
+.boxer-button {
   flex: none;
   min-block-size: 2.75rem;
   padding: 0 1rem;
@@ -64,11 +79,11 @@
   cursor: pointer;
 }
 
-.boxer-close:hover {
+.boxer-button:hover {
   text-decoration: underline;
 }
 
-.boxer-close:focus-visible {
+.boxer-button:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: -4px;
 }
@@ -84,6 +99,25 @@
   max-block-size: calc(100vh - 5rem);
   max-block-size: calc(100dvh - 5rem);
   margin-inline: auto;
+}
+
+/* A gallery keeps one size, so its buttons stay in place while the images change. */
+.boxer-gallery {
+  inline-size: 72rem;
+  block-size: min(100vw + 6rem, 60rem);
+
+  .boxer-content {
+    display: grid;
+    flex: 1;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  }
+
+  .boxer-content > img:only-child {
+    inline-size: 100%;
+    block-size: 100%;
+    max-block-size: none;
+    object-fit: scale-down;
+  }
 }
 
 .boxer-content:not(:has(> img:only-child)) {

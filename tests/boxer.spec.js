@@ -11,6 +11,7 @@ const files = {
   '/boxer.global.js': ['text/javascript', () => dist('boxer.global.js')],
   '/boxer.css': ['text/css', () => dist('boxer.css')],
   '/photo.svg': ['image/svg+xml', () => image],
+  '/tall.svg': ['image/svg+xml', () => image.replace('width="400" height="300"', 'width="200" height="900"')],
   '/page.html': ['text/html', () => `<!doctype html><title>Page</title><body>
     <h2>Loaded page</h2><p>Some text</p><a href="/target.html">Inner link</a>
     <script>window.scriptRan = true;</script>`],
@@ -19,7 +20,7 @@ const files = {
 
 const links = `
   <a id="titled" href="/photo.svg" title="A teal photo"><img src="/photo.svg" alt="Teal square" width="80"></a>
-  <a id="nested" href="/photo.svg"><picture><img src="/photo.svg" alt="Nested" width="80"></picture></a>
+  <a id="nested" href="/tall.svg"><picture><img src="/photo.svg" alt="Nested" width="80"></picture></a>
   <p><a id="page" href="/page.html" data-type="ajax">Open the page</a></p>
   <a id="missing" href="/missing.png">Missing photo</a>
   <a id="missing-page" href="/missing.html" data-type="ajax">Missing page</a>
@@ -214,6 +215,114 @@ for (const fadeDuration of [0, 200]) {
     });
   });
 }
+
+test.describe('gallery', () => {
+  const button = (page, name) => dialog(page).getByRole('button', { name });
+  const shown = (page) => dialog(page).getByRole('img');
+
+  test('a preview has no Previous or Next button by default', async ({ page }) => {
+    await open(page);
+    await page.locator('#titled').click();
+    await expect(dialog(page).getByRole('button')).toHaveCount(1);
+  });
+
+  test('a single image has no Previous or Next button', async ({ page }) => {
+    await open(page, { options: '{ gallery: true }', setup: `document.querySelectorAll('#nested, #missing').forEach((el) => el.remove());` });
+    await page.locator('#titled').click();
+    await expect(dialog(page).getByRole('button')).toHaveCount(1);
+  });
+
+  test('the buttons move through the images and wrap around', async ({ page }) => {
+    await open(page, { options: '{ gallery: true }' });
+    await page.locator('#titled').click();
+    await expect(dialog(page).getByRole('status')).toHaveText('A teal photo 1 of 3');
+    await button(page, 'Next').click();
+    await expect(shown(page)).toHaveAccessibleName('Nested');
+    await expect(dialog(page)).toHaveAccessibleName('Nested');
+    await expect(dialog(page).getByRole('status')).toHaveText('2 of 3');
+    await expect(button(page, 'Next')).toBeFocused();
+    await button(page, 'Previous').click();
+    await expect(shown(page)).toHaveAccessibleName('Teal square');
+    await button(page, 'Previous').click();
+    await expect(dialog(page).getByRole('status')).toHaveText('3 of 3');
+  });
+
+  test('the arrow keys move through the images', async ({ page }) => {
+    await open(page, { options: '{ gallery: true }' });
+    await page.locator('#titled').click();
+    await page.keyboard.press('ArrowRight');
+    await expect(shown(page)).toHaveAccessibleName('Nested');
+    await page.keyboard.press('ArrowLeft');
+    await expect(shown(page)).toHaveAccessibleName('Teal square');
+  });
+
+  test('the arrow keys still work after a click on a button', async ({ page }) => {
+    await open(page, { options: '{ gallery: true }' });
+    await page.locator('#titled').click();
+    await button(page, 'Next').click();
+    await page.keyboard.press('ArrowRight');
+    await expect(dialog(page).getByRole('status')).toHaveText('3 of 3');
+  });
+
+  test('arrow keys with a modifier are left to the browser', async ({ page }) => {
+    await open(page, { options: '{ gallery: true }' });
+    await page.locator('#titled').click();
+    await page.keyboard.press('Shift+ArrowRight');
+    await expect(dialog(page).getByRole('status')).toHaveText('A teal photo 1 of 3');
+  });
+
+  test('closing returns focus to the image shown last', async ({ page }) => {
+    await open(page, { options: '{ gallery: true }' });
+    await page.locator('#titled').click();
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#nested')).toBeFocused();
+  });
+
+  test('a slow image that fails does not replace the next one', async ({ page }) => {
+    await open(page, { options: '{ gallery: true }' });
+    let fail;
+    await page.route('**/missing.png', async (route) => {
+      await new Promise((resolve) => {
+        fail = resolve;
+      });
+      await route.abort();
+    });
+    await page.locator('#missing').click();
+    await expect.poll(() => typeof fail).toBe('function');
+    await button(page, 'Next').click();
+    fail();
+    await page.waitForTimeout(200);
+    await expect(shown(page)).toHaveAccessibleName('Teal square');
+  });
+
+  test('the buttons stay in place between images', async ({ page }) => {
+    await open(page, { options: '{ gallery: true }' });
+    await page.locator('#titled').click();
+    const before = await button(page, 'Next').boundingBox();
+    await button(page, 'Next').click();
+    expect(await button(page, 'Next').boundingBox()).toEqual(before);
+  });
+
+  test('page links in the same block open alone', async ({ page }) => {
+    await open(page, { options: '{ gallery: true }' });
+    await page.locator('#page').click();
+    await expect(dialog(page).getByRole('button')).toHaveCount(1);
+  });
+
+  test('fits a 320px wide screen and passes axe', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 568 });
+    await open(page, { options: '{ gallery: true }' });
+    await page.locator('#titled').click();
+    for (const name of ['Previous', 'Next', 'Close']) {
+      const box = await button(page, name).boundingBox();
+      expect(box.x).toBeGreaterThanOrEqual(0);
+      expect(box.x + box.width).toBeLessThanOrEqual(320);
+    }
+    const { violations } = await new AxeBuilder({ page }).include('dialog').analyze();
+    expect(violations.map((v) => v.id)).toEqual([]);
+  });
+});
 
 test.describe('fade', () => {
   const opacity = (page) => page.locator('dialog').evaluate((el) => Number(getComputedStyle(el).opacity));
